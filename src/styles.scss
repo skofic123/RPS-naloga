@@ -1,0 +1,181 @@
+// Globalni slogi in tema Angular Material
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$green-palette,
+      tertiary: mat.$yellow-palette,
+      theme-type: light,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+:root {
+  --gz-green: #1b7a3a;
+  --gz-green-light: #2fa35a;
+  --gz-dark: #0f2e1d;
+  --gz-accent: #f5b301;
+  --gz-bg: #f4f7f5;
+  --gz-surface: #ffffff;
+  --gz-text: #1d2b22;
+  --gz-muted: #5f6f66;
+  --gz-border: #dde6e0;
+  --gz-radius: 14px;
+  --gz-shadow: 0 4px 18px rgba(15, 46, 29, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--gz-bg);
+  color: var(--gz-text);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--gz-green);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+// Skupni pomožni razredi, uporabljeni v več komponentah
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.muted {
+  color: var(--gz-muted);
+}
+
+// Skupni slogi za strani prijave in registracije (da se CSS ne podvaja)
+.auth-page {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(47, 163, 90, 0.15), transparent 40%),
+    var(--gz-bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 12px 8px;
+  border-radius: var(--gz-radius) !important;
+}
+
+.auth-card.wide {
+  max-width: 620px;
+}
+
+.auth-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: var(--gz-dark);
+  color: var(--gz-accent);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+
+.auth-title {
+  text-align: center;
+  margin: 0 0 4px;
+}
+
+.auth-sub {
+  text-align: center;
+  color: var(--gz-muted);
+  margin: 0 0 20px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--gz-muted);
+}
+
+.form-error {
+  background: #fdecea;
+  color: #b3261e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+
+.auth-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}

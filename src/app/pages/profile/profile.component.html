@@ -1,0 +1,55 @@
+<app-page-header
+  heading="Moj profil"
+  subtitle="Luka Novak · Vezist · Ljubljana"
+  [icon]="faUser">
+</app-page-header>
+
+<section class="section container">
+  <div class="stats">
+    <app-stat-card value="23" label="Odigranih tekem" [icon]="faFutbol"></app-stat-card>
+    <app-stat-card value="3" label="Aktivne rezervacije" [icon]="faCalendarCheck"></app-stat-card>
+    <app-stat-card value="2" label="Osvojena turnirja" [icon]="faTrophy"></app-stat-card>
+  </div>
+
+  <mat-card appearance="outlined" class="tabs-card">
+    <mat-tab-group animationDuration="200ms">
+      <mat-tab label="Moje rezervacije">
+        <div class="tab-content card-grid">
+          <app-match-card heading="Rezervacija – Tivoli" day="15" month="DEC" time="19:00 – 20:30" pitch="Športni park Tivoli" level="Zasebno" [players]="10" [maxPlayers]="10" mode="manage" buttonText="Prekliči"></app-match-card>
+          <app-match-card heading="Rezervacija – Stožice" day="20" month="DEC" time="18:00 – 19:00" pitch="ŠRC Stožice" level="Javna tekma" [players]="9" [maxPlayers]="14" mode="manage" buttonText="Prekliči"></app-match-card>
+          <app-match-card heading="Rezervacija – Tivoli" day="27" month="DEC" time="17:00 – 18:00" pitch="Športni park Tivoli" level="Zasebno" [players]="6" [maxPlayers]="10" mode="manage" buttonText="Prekliči"></app-match-card>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Pridružene tekme">
+        <div class="tab-content card-grid">
+          <app-match-card heading="Sobotni turnir 3 ekip" day="17" month="DEC" time="10:00 – 13:00" pitch="Arena Ljudski vrt" level="Napredno" [players]="18" [maxPlayers]="21" mode="manage" buttonText="Zapusti tekmo"></app-match-card>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Nastavitve računa">
+        <div class="tab-content settings">
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Ime</mat-label>
+              <input matInput value="Luka">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Priimek</mat-label>
+              <input matInput value="Novak">
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>E-pošta</mat-label>
+            <input matInput type="email" value="luka.novak@primer.si">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Telefon</mat-label>
+            <input matInput type="tel" value="041 123 456">
+          </mat-form-field>
+          <button mat-flat-button type="button">Shrani spremembe</button>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</section>

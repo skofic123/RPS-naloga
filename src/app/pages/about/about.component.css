@@ -1,0 +1,55 @@
+.intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.intro p {
+  color: var(--gz-muted);
+  font-size: 1.05rem;
+}
+
+.quote {
+  background: var(--gz-dark);
+  color: var(--gz-accent);
+  font-size: 1.4rem;
+  font-style: italic;
+  padding: 32px;
+  border-radius: var(--gz-radius);
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.role {
+  background: var(--gz-surface);
+  border-left: 4px solid var(--gz-green);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--gz-shadow);
+}
+
+.role fa-icon {
+  font-size: 1.5rem;
+  color: var(--gz-green);
+}
+
+.role h3 {
+  margin: 8px 0;
+}
+
+.role p {
+  margin: 0;
+  color: var(--gz-muted);
+}
+
+@media (max-width: 800px) {
+  .intro,
+  .roles {
+    grid-template-columns: 1fr;
+  }
+}

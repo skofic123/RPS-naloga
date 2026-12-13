@@ -1,0 +1,91 @@
+<!-- Uvodni del (hero) -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="badge"><fa-icon [icon]="faFutbol"></fa-icon> Igraj, kadar ti ustreza</span>
+      <h1>Rezerviraj igrišče in najdi soigralce v nekaj klikih</h1>
+      <p>
+        GolZona povezuje rekreativne nogometaše in upravljavce igrišč. Preveri proste termine,
+        rezerviraj igrišče ali se pridruži odprti tekmi v svojem mestu.
+      </p>
+      <div class="hero-actions">
+        <a mat-flat-button routerLink="/igrisca" class="btn-accent">
+          <fa-icon [icon]="faMagnifyingGlass"></fa-icon>&nbsp; Poišči igrišče
+        </a>
+        <a mat-stroked-button routerLink="/tekme" class="btn-outline">
+          <fa-icon [icon]="faUsers"></fa-icon>&nbsp; Odprte tekme
+        </a>
+      </div>
+    </div>
+    <div class="hero-pitch" aria-hidden="true">
+      <div class="ball"><fa-icon [icon]="faFutbol"></fa-icon></div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistika -->
+<section class="container stats">
+  <app-stat-card value="24" label="Igrišč v ponudbi" [icon]="faLocationDot"></app-stat-card>
+  <app-stat-card value="1.250" label="Registriranih igralcev" [icon]="faUsers"></app-stat-card>
+  <app-stat-card value="3.400" label="Opravljenih rezervacij" [icon]="faCalendarCheck"></app-stat-card>
+  <app-stat-card value="180" label="Tekem ta mesec" [icon]="faTrophy"></app-stat-card>
+</section>
+
+<!-- Kako deluje -->
+<section class="section container">
+  <h2 class="section-title">Kako deluje?</h2>
+  <div class="card-grid">
+    <app-feature-card
+      [icon]="faMagnifyingGlass"
+      heading="1. Poišči igrišče"
+      text="Filtriraj igrišča po mestu, podlagi, velikosti in ceni.">
+    </app-feature-card>
+    <app-feature-card
+      [icon]="faCalendarCheck"
+      heading="2. Rezerviraj termin"
+      text="Izberi prost termin v koledarju in potrdi rezervacijo.">
+    </app-feature-card>
+    <app-feature-card
+      [icon]="faUsers"
+      heading="3. Zberi ekipo"
+      text="Odpri tekmo za druge igralce in zapolni manjkajoča mesta.">
+    </app-feature-card>
+  </div>
+</section>
+
+<!-- Priljubljena igrišča -->
+<section class="section container">
+  <div class="section-head">
+    <h2 class="section-title">Priljubljena igrišča</h2>
+    <a mat-button routerLink="/igrisca">Vsa igrišča →</a>
+  </div>
+  <div class="card-grid">
+    <app-pitch-card [pitchId]="1" name="Športni park Tivoli" location="Ljubljana" surface="Umetna trava" size="5 + 1" [price]="45" rating="4.8"></app-pitch-card>
+    <app-pitch-card [pitchId]="2" name="Arena Ljudski vrt" location="Maribor" surface="Naravna trava" size="7 + 1" [price]="60" rating="4.6"></app-pitch-card>
+    <app-pitch-card [pitchId]="3" name="Dvorana Zlatorog" location="Celje" surface="Parket (futsal)" size="4 + 1" [price]="35" rating="4.4"></app-pitch-card>
+  </div>
+</section>
+
+<!-- Odprte tekme -->
+<section class="section container">
+  <div class="section-head">
+    <h2 class="section-title">Odprte tekme ta teden</h2>
+    <a mat-button routerLink="/tekme">Vse tekme →</a>
+  </div>
+  <div class="card-grid">
+    <app-match-card heading="Večerni mali nogomet" day="15" month="DEC" time="19:00 – 20:30" pitch="Športni park Tivoli" level="Rekreativno" [players]="7" [maxPlayers]="10"></app-match-card>
+    <app-match-card heading="Sobotni turnir 3 ekip" day="17" month="DEC" time="10:00 – 13:00" pitch="Arena Ljudski vrt" level="Napredno" [players]="18" [maxPlayers]="21"></app-match-card>
+    <app-match-card heading="Futsal po službi" day="18" month="DEC" time="17:30 – 19:00" pitch="Dvorana Zlatorog" level="Začetniki" [players]="4" [maxPlayers]="10"></app-match-card>
+  </div>
+</section>
+
+<!-- Poziv k registraciji -->
+<section class="container">
+  <div class="cta">
+    <div>
+      <h2>Upravljaš športni objekt?</h2>
+      <p>Dodaj svoje igrišče v GolZono in sprejemaj rezervacije brez telefonskih klicev.</p>
+    </div>
+    <a mat-flat-button routerLink="/kontakt" class="btn-accent">Kontaktiraj nas</a>
+  </div>
+</section>

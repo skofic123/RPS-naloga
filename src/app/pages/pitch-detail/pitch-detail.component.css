@@ -1,0 +1,106 @@
+.back {
+  margin-bottom: 12px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.main {
+  background: var(--gz-surface);
+  border: 1px solid var(--gz-border);
+  border-radius: var(--gz-radius);
+  overflow: hidden;
+}
+
+.gallery {
+  height: 260px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(90deg, #2e9b4f 0 50px, #279045 50px 100px);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 14px 20px 0;
+  color: var(--gz-muted);
+}
+
+.meta fa-icon {
+  color: var(--gz-accent);
+}
+
+.tab-content {
+  padding: 20px;
+}
+
+.tab-content h3 {
+  margin-top: 20px;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #e3f3e8;
+  color: var(--gz-green);
+  font-weight: 500;
+}
+
+.slot.taken {
+  background: #f1f1f1;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.legend {
+  margin-top: 16px;
+  font-size: 0.85rem;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-table td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gz-border);
+}
+
+.price-table td:last-child {
+  text-align: right;
+  font-weight: 500;
+  color: var(--gz-green);
+}
+
+.review {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gz-border);
+}
+
+.review p {
+  margin: 4px 0 0;
+  color: var(--gz-muted);
+}
+
+.stars {
+  color: var(--gz-accent);
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}

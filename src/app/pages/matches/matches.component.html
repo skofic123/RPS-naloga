@@ -1,0 +1,27 @@
+<app-page-header
+  heading="Odprte tekme"
+  subtitle="Manjka ti ekipa? Pridruži se tekmi, ki jo je odprl drug igralec."
+  [icon]="faUsers">
+</app-page-header>
+
+<section class="section container">
+  <div class="top">
+    <app-search-filter placeholder="Ime tekme ali igrišča" filterLabel="Mesto"></app-search-filter>
+  </div>
+
+  <div class="head">
+    <p class="muted">Prikazanih 6 odprtih tekem</p>
+    <button mat-flat-button>
+      <fa-icon [icon]="faPlus"></fa-icon>&nbsp; Ustvari tekmo
+    </button>
+  </div>
+
+  <div class="card-grid">
+    <app-match-card heading="Večerni mali nogomet" day="15" month="DEC" time="19:00 – 20:30" pitch="Športni park Tivoli, Ljubljana" level="Rekreativno" [players]="7" [maxPlayers]="10"></app-match-card>
+    <app-match-card heading="Sobotni turnir 3 ekip" day="17" month="DEC" time="10:00 – 13:00" pitch="Arena Ljudski vrt, Maribor" level="Napredno" [players]="18" [maxPlayers]="21"></app-match-card>
+    <app-match-card heading="Futsal po službi" day="18" month="DEC" time="17:30 – 19:00" pitch="Dvorana Zlatorog, Celje" level="Začetniki" [players]="4" [maxPlayers]="10"></app-match-card>
+    <app-match-card heading="Študentska liga – krog 5" day="19" month="DEC" time="20:00 – 21:30" pitch="ŠRC Stožice, Ljubljana" level="Srednji nivo" [players]="12" [maxPlayers]="14"></app-match-card>
+    <app-match-card heading="Nedeljski nogomet ob morju" day="21" month="DEC" time="09:00 – 10:30" pitch="Igrišče Bonifika, Koper" level="Rekreativno" [players]="6" [maxPlayers]="12"></app-match-card>
+    <app-match-card heading="Božični mini turnir" day="23" month="DEC" time="16:00 – 19:00" pitch="ŠC Fontana, Maribor" level="Vsi nivoji" [players]="20" [maxPlayers]="24"></app-match-card>
+  </div>
+</section>

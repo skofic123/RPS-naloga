@@ -1,0 +1,77 @@
+<mat-toolbar class="toolbar">
+  <div class="container toolbar-inner">
+    <a routerLink="/" class="logo">
+      <fa-icon [icon]="faFutbol" class="logo-icon"></fa-icon>
+      <span>Gol<strong>Zona</strong></span>
+    </a>
+
+    <!-- Navigacija za večje zaslone -->
+    <nav class="nav-desktop">
+      <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Domov</a>
+      <a mat-button routerLink="/igrisca" routerLinkActive="active">Igrišča</a>
+      <a mat-button routerLink="/tekme" routerLinkActive="active">Tekme</a>
+      <a mat-button routerLink="/o-nas" routerLinkActive="active">O nas</a>
+      <a mat-button routerLink="/kontakt" routerLinkActive="active">Kontakt</a>
+    </nav>
+
+    <div class="actions-desktop">
+      @if (auth.currentUser(); as user) {
+        <button mat-button [matMenuTriggerFor]="userMenu" aria-label="Uporabniški meni">
+          <fa-icon [icon]="faUser"></fa-icon>&nbsp; {{ user.firstName }}
+        </button>
+      } @else {
+        <a mat-button routerLink="/prijava">
+          <fa-icon [icon]="faRightToBracket"></fa-icon>&nbsp; Prijava
+        </a>
+        <a mat-flat-button routerLink="/registracija" class="btn-register">
+          <fa-icon [icon]="faUserPlus"></fa-icon>&nbsp; Registracija
+        </a>
+      }
+    </div>
+
+    <!-- Gumb za mobilni meni -->
+    <button mat-icon-button class="menu-mobile-btn" [matMenuTriggerFor]="mobileMenu" aria-label="Odpri meni">
+      <fa-icon [icon]="faBars"></fa-icon>
+    </button>
+  </div>
+</mat-toolbar>
+
+<mat-menu #userMenu="matMenu">
+  <a mat-menu-item routerLink="/profil">
+    <fa-icon [icon]="faUser" class="menu-icon"></fa-icon> Moj profil
+  </a>
+  <a mat-menu-item routerLink="/admin">
+    <fa-icon [icon]="faShieldHalved" class="menu-icon"></fa-icon> Administracija
+  </a>
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="logout()">
+    <fa-icon [icon]="faRightFromBracket" class="menu-icon"></fa-icon> Odjava
+  </button>
+</mat-menu>
+
+<mat-menu #mobileMenu="matMenu">
+  <a mat-menu-item routerLink="/">Domov</a>
+  <a mat-menu-item routerLink="/igrisca">Igrišča</a>
+  <a mat-menu-item routerLink="/tekme">Tekme</a>
+  <a mat-menu-item routerLink="/o-nas">O nas</a>
+  <a mat-menu-item routerLink="/kontakt">Kontakt</a>
+  <mat-divider></mat-divider>
+  @if (auth.isLoggedIn()) {
+    <a mat-menu-item routerLink="/profil">
+      <fa-icon [icon]="faUser" class="menu-icon"></fa-icon> Moj profil
+    </a>
+    <a mat-menu-item routerLink="/admin">
+      <fa-icon [icon]="faShieldHalved" class="menu-icon"></fa-icon> Administracija
+    </a>
+    <button mat-menu-item (click)="logout()">
+      <fa-icon [icon]="faRightFromBracket" class="menu-icon"></fa-icon> Odjava
+    </button>
+  } @else {
+    <a mat-menu-item routerLink="/prijava">
+      <fa-icon [icon]="faRightToBracket" class="menu-icon"></fa-icon> Prijava
+    </a>
+    <a mat-menu-item routerLink="/registracija">
+      <fa-icon [icon]="faUserPlus" class="menu-icon"></fa-icon> Registracija
+    </a>
+  }
+</mat-menu>

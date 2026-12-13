@@ -1,0 +1,32 @@
+.stat-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--gz-radius);
+  background: var(--gz-surface);
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #e3f3e8;
+  color: var(--gz-green);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+
+.value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gz-dark);
+  line-height: 1.1;
+}
+
+.label {
+  color: var(--gz-muted);
+  font-size: 0.9rem;
+}

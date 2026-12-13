@@ -1,0 +1,38 @@
+<section class="auth-page">
+  <mat-card appearance="outlined" class="auth-card">
+    <mat-card-content>
+      <div class="auth-icon"><fa-icon [icon]="faRightToBracket"></fa-icon></div>
+      <h1 class="auth-title">Prijava</h1>
+      <p class="auth-sub">Dobrodošel nazaj! Prijavi se v svoj račun.</p>
+
+      <form (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-pošta</mat-label>
+          <input matInput type="email" name="email" [(ngModel)]="email" placeholder="ime@primer.si">
+          <fa-icon matSuffix [icon]="faEnvelope" class="suffix"></fa-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Geslo</mat-label>
+          <input matInput type="password" name="password" [(ngModel)]="password">
+          <fa-icon matSuffix [icon]="faLock" class="suffix"></fa-icon>
+        </mat-form-field>
+
+        <div class="row">
+          <mat-checkbox>Zapomni si me</mat-checkbox>
+          <a href="#">Pozabljeno geslo?</a>
+        </div>
+
+        @if (error) {
+          <p class="form-error">{{ error }}</p>
+        }
+
+        <button mat-flat-button type="submit" class="auth-submit">Prijava</button>
+      </form>
+
+      <p class="auth-footer">
+        Še nimaš računa? <a routerLink="/registracija">Registriraj se</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</section>

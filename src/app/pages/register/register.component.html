@@ -1,0 +1,62 @@
+<section class="auth-page">
+  <mat-card appearance="outlined" class="auth-card wide">
+    <mat-card-content>
+      <div class="auth-icon"><fa-icon [icon]="faUserPlus"></fa-icon></div>
+      <h1 class="auth-title">Registracija</h1>
+      <p class="auth-sub">Ustvari račun in začni rezervirati igrišča.</p>
+
+      <form (ngSubmit)="submit()">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Ime</mat-label>
+            <input matInput name="firstName" [(ngModel)]="firstName" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Priimek</mat-label>
+            <input matInput name="lastName" [(ngModel)]="lastName" required>
+          </mat-form-field>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>E-pošta</mat-label>
+            <input matInput type="email" name="email" [(ngModel)]="email" placeholder="ime@primer.si" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Mesto</mat-label>
+            <mat-select name="city" [(ngModel)]="city">
+              <mat-option value="ljubljana">Ljubljana</mat-option>
+              <mat-option value="maribor">Maribor</mat-option>
+              <mat-option value="celje">Celje</mat-option>
+              <mat-option value="koper">Koper</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Geslo</mat-label>
+            <input matInput type="password" name="password" [(ngModel)]="password" required>
+            <mat-hint>Vsaj 8 znakov</mat-hint>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Ponovi geslo</mat-label>
+            <input matInput type="password" name="password2" [(ngModel)]="password2" required>
+          </mat-form-field>
+        </div>
+
+        <mat-checkbox name="terms" [(ngModel)]="terms">Strinjam se s pogoji uporabe in politiko zasebnosti</mat-checkbox>
+
+        @if (error) {
+          <p class="form-error">{{ error }}</p>
+        }
+
+        <button mat-flat-button type="submit" class="auth-submit">Ustvari račun</button>
+      </form>
+
+      <p class="auth-footer">
+        Že imaš račun? <a routerLink="/prijava">Prijavi se</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</section>

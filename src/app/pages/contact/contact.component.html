@@ -1,0 +1,74 @@
+<app-page-header
+  heading="Kontakt"
+  subtitle="Imaš vprašanje ali želiš dodati svoje igrišče? Piši nam."
+  [icon]="faEnvelope">
+</app-page-header>
+
+<section class="section container contact-layout">
+  <mat-card appearance="outlined" class="box">
+    <mat-card-content>
+      <h2>Pošlji sporočilo</h2>
+      <form>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Ime in priimek</mat-label>
+            <input matInput>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>E-pošta</mat-label>
+            <input matInput type="email">
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Zadeva</mat-label>
+          <mat-select>
+            <mat-option value="splosno">Splošno vprašanje</mat-option>
+            <mat-option value="rezervacija">Težava z rezervacijo</mat-option>
+            <mat-option value="igrisce">Dodajanje igrišča</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Sporočilo</mat-label>
+          <textarea matInput rows="5"></textarea>
+        </mat-form-field>
+        <button mat-flat-button type="button">
+          <fa-icon [icon]="faPaperPlane"></fa-icon>&nbsp; Pošlji
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="side">
+    <mat-card appearance="outlined" class="box info">
+      <mat-card-content>
+        <h2>Podatki</h2>
+        <p><fa-icon [icon]="faLocationDot"></fa-icon> Športna ulica 10, 1000 Ljubljana</p>
+        <p><fa-icon [icon]="faPhone"></fa-icon> 01 234 56 78</p>
+        <p><fa-icon [icon]="faEnvelope"></fa-icon> info&#64;golzona.si</p>
+        <p><fa-icon [icon]="faClock"></fa-icon> Pon – Pet: 8:00 – 16:00</p>
+      </mat-card-content>
+    </mat-card>
+
+    <h2 class="faq-title">Pogosta vprašanja</h2>
+    <mat-accordion>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Ali lahko rezervacijo prekličem?</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>Da, rezervacijo lahko brezplačno prekličeš do 24 ur pred začetkom termina.</p>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Kako plačam igrišče?</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>Plačilo poteka na lokaciji igrišča. Spletno plačilo je načrtovano za prihodnjo različico.</p>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Kako dodam svoje igrišče?</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>Pošlji nam sporočilo z zadevo „Dodajanje igrišča“ in odgovorili ti bomo v dveh delovnih dneh.</p>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+</section>

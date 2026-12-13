@@ -1,0 +1,20 @@
+<app-page-header
+  heading="Nogometna igrišča"
+  subtitle="Poišči igrišče v svoji bližini in preveri proste termine."
+  [icon]="faLocationDot">
+</app-page-header>
+
+<section class="section container">
+  <app-search-filter placeholder="Ime igrišča ali naslov" filterLabel="Mesto"></app-search-filter>
+
+  <p class="muted results">Najdenih 6 igrišč</p>
+
+  <div class="card-grid">
+    <app-pitch-card [pitchId]="1" name="Športni park Tivoli" location="Ljubljana" surface="Umetna trava" size="5 + 1" [price]="45" rating="4.8"></app-pitch-card>
+    <app-pitch-card [pitchId]="2" name="Arena Ljudski vrt" location="Maribor" surface="Naravna trava" size="7 + 1" [price]="60" rating="4.6"></app-pitch-card>
+    <app-pitch-card [pitchId]="3" name="Dvorana Zlatorog" location="Celje" surface="Parket (futsal)" size="4 + 1" [price]="35" rating="4.4"></app-pitch-card>
+    <app-pitch-card [pitchId]="4" name="Igrišče Bonifika" location="Koper" surface="Umetna trava" size="5 + 1" [price]="40" rating="4.5"></app-pitch-card>
+    <app-pitch-card [pitchId]="5" name="ŠRC Stožice" location="Ljubljana" surface="Umetna trava" size="7 + 1" [price]="70" rating="4.9"></app-pitch-card>
+    <app-pitch-card [pitchId]="6" name="Športni center Fontana" location="Maribor" surface="Umetna trava (pokrito)" size="5 + 1" [price]="55" rating="4.3"></app-pitch-card>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<mat-card appearance="outlined" class="match-card" [class.is-joined]="joined()" [class.is-cancelled]="cancelled()">
+  <div class="match-body">
+    <div class="date-box">
+      <span class="day">{{ day() }}</span>
+      <span class="month">{{ month() }}</span>
+    </div>
+
+    <div class="info">
+      <h3>{{ heading() }}</h3>
+      <p><fa-icon [icon]="faClock"></fa-icon> {{ time() }}</p>
+      <p><fa-icon [icon]="faLocationDot"></fa-icon> {{ pitch() }}</p>
+      <p><fa-icon [icon]="faTrophy"></fa-icon> {{ level() }}</p>
+    </div>
+  </div>
+
+  <div class="players">
+    <div class="players-label">
+      <span><fa-icon [icon]="faUsers"></fa-icon> Igralci</span>
+      <strong>{{ currentPlayers() }} / {{ maxPlayers() }}</strong>
+    </div>
+    <mat-progress-bar mode="determinate" [value]="fillPercent()"></mat-progress-bar>
+  </div>
+
+  @if (joined()) {
+    <!-- Potrditev pridružitve -->
+    <div class="confirm">
+      <p class="confirm-title"><fa-icon [icon]="faCircleCheck"></fa-icon> Pridružil si se tekmi!</p>
+      <table>
+        <tr><td>Tekma</td><td>{{ heading() }}</td></tr>
+        <tr><td>Datum</td><td>{{ day() }}. {{ month() }}</td></tr>
+        <tr><td>Ura</td><td>{{ time() }}</td></tr>
+        <tr><td>Igrišče</td><td>{{ pitch() }}</td></tr>
+        <tr><td>Na ime</td><td>{{ playerName() }}</td></tr>
+        <tr><td>Prosta mesta</td><td>{{ freeSpots() }}</td></tr>
+      </table>
+    </div>
+    <mat-card-actions align="end">
+      <button mat-stroked-button (click)="leave()">Zapusti tekmo</button>
+    </mat-card-actions>
+  } @else if (cancelled()) {
+    <p class="cancelled-text">Preklicano</p>
+  } @else {
+    <mat-card-actions align="end">
+      <button mat-flat-button [disabled]="mode() === 'join' && isFull()" (click)="onAction()">
+        {{ mode() === 'join' && isFull() ? 'Zasedeno' : buttonText() }}
+      </button>
+    </mat-card-actions>
+  }
+</mat-card>

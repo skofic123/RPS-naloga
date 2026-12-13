@@ -1,0 +1,27 @@
+<div class="filter-bar">
+  <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+    <mat-label>Iskanje</mat-label>
+    <input matInput [placeholder]="placeholder()">
+    <fa-icon matPrefix [icon]="faMagnifyingGlass" class="prefix-icon"></fa-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ filterLabel() }}</mat-label>
+    <mat-select value="vse">
+      <mat-option value="vse">Vse</mat-option>
+      <mat-option value="ljubljana">Ljubljana</mat-option>
+      <mat-option value="maribor">Maribor</mat-option>
+      <mat-option value="celje">Celje</mat-option>
+      <mat-option value="koper">Koper</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Datum</mat-label>
+    <input matInput type="date">
+  </mat-form-field>
+
+  <button mat-flat-button class="filter-btn">
+    <fa-icon [icon]="faFilter"></fa-icon>&nbsp; Filtriraj
+  </button>
+</div>

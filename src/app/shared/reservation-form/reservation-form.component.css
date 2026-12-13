@@ -1,0 +1,80 @@
+.reservation {
+  border-radius: var(--gz-radius);
+  background: var(--gz-surface);
+  position: sticky;
+  top: 84px;
+}
+
+mat-card-title fa-icon {
+  color: var(--gz-green);
+}
+
+.form {
+  margin-top: 16px;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0;
+  padding: 12px;
+  background: #e3f3e8;
+  border-radius: 10px;
+}
+
+.summary strong {
+  font-size: 1.3rem;
+  color: var(--gz-green);
+}
+
+.submit {
+  height: 48px;
+}
+
+.success {
+  text-align: center;
+  padding: 8px 0 16px;
+}
+
+.success-icon {
+  font-size: 3rem;
+  color: var(--gz-green);
+}
+
+.success h2 {
+  margin: 8px 0 4px;
+  color: var(--gz-green);
+}
+
+.success p {
+  margin: 0;
+  color: var(--gz-muted);
+}
+
+.details {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.details td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gz-border);
+}
+
+.details td:first-child {
+  color: var(--gz-muted);
+}
+
+.details td:last-child {
+  text-align: right;
+  font-weight: 500;
+}
+
+.details .total td {
+  border-bottom: none;
+  font-size: 1.1rem;
+  color: var(--gz-green);
+  font-weight: 700;
+}

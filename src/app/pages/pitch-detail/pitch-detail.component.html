@@ -1,0 +1,84 @@
+<app-page-header
+  heading="Športni park Tivoli"
+  subtitle="Celovška cesta 25, Ljubljana · Umetna trava · 5 + 1"
+  [icon]="faLocationDot">
+</app-page-header>
+
+<section class="section container">
+  <a mat-button routerLink="/igrisca" class="back">
+    <fa-icon [icon]="faArrowLeft"></fa-icon>&nbsp; Nazaj na seznam
+  </a>
+
+  <div class="detail-layout">
+    <div class="main">
+      <div class="gallery" aria-hidden="true"></div>
+
+      <div class="meta">
+        <span><fa-icon [icon]="faStar"></fa-icon> 4,8 (126 ocen)</span>
+        <span><fa-icon [icon]="faClock"></fa-icon> Odprto 8:00 – 23:00</span>
+      </div>
+
+      <mat-tab-group animationDuration="200ms">
+        <mat-tab label="Opis">
+          <div class="tab-content">
+            <p>
+              Sodobno igrišče z umetno travo zadnje generacije, primerno za mali nogomet (5 + 1).
+              Igrišče je ograjeno, ima razsvetljavo za večerne termine in je dostopno vse leto.
+            </p>
+            <h3>Oprema</h3>
+            <mat-chip-set aria-label="Oprema igrišča">
+              <mat-chip><fa-icon [icon]="faSquareParking"></fa-icon>&nbsp; Parkirišče</mat-chip>
+              <mat-chip><fa-icon [icon]="faShower"></fa-icon>&nbsp; Tuši</mat-chip>
+              <mat-chip><fa-icon [icon]="faShirt"></fa-icon>&nbsp; Garderobe</mat-chip>
+              <mat-chip><fa-icon [icon]="faLightbulb"></fa-icon>&nbsp; Razsvetljava</mat-chip>
+            </mat-chip-set>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Prosti termini">
+          <div class="tab-content">
+            <p class="muted">Ponedeljek, 15. 12. 2026</p>
+            <div class="slots">
+              <span class="slot taken">16:00</span>
+              <span class="slot">17:00</span>
+              <span class="slot taken">18:00</span>
+              <span class="slot">19:00</span>
+              <span class="slot">20:00</span>
+              <span class="slot taken">21:00</span>
+              <span class="slot">22:00</span>
+            </div>
+            <p class="legend"><span class="slot">prosto</span> <span class="slot taken">zasedeno</span></p>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Cenik">
+          <div class="tab-content">
+            <table class="price-table">
+              <tr><td>Dopoldan (8:00 – 15:00)</td><td>35 €/uro</td></tr>
+              <tr><td>Popoldan (15:00 – 23:00)</td><td>45 €/uro</td></tr>
+              <tr><td>Vikend</td><td>50 €/uro</td></tr>
+              <tr><td>Najem žog in majic</td><td>5 €</td></tr>
+            </table>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Ocene">
+          <div class="tab-content">
+            <div class="review">
+              <strong>Luka K.</strong> <span class="stars">★★★★★</span>
+              <p>Odlična podlaga in dobra razsvetljava. Priporočam!</p>
+            </div>
+            <div class="review">
+              <strong>Ana M.</strong> <span class="stars">★★★★☆</span>
+              <p>Lepo igrišče, parkirišče je ob večerih malo polno.</p>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+
+    <aside>
+      <app-reservation-form pitchName="Športni park Tivoli" [pricePerHour]="45"></app-reservation-form>
+    </aside>
+  </div>
+</section>

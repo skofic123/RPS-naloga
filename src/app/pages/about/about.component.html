@@ -1,0 +1,55 @@
+<app-page-header
+  heading="O aplikaciji GolZona"
+  subtitle="Zakaj smo nastali in komu je aplikacija namenjena."
+  [icon]="faCircleInfo">
+</app-page-header>
+
+<section class="section container">
+  <div class="intro">
+    <div>
+      <h2 class="section-title">Problem, ki ga rešujemo</h2>
+      <p>
+        Rekreativni nogometaši pogosto izgubijo veliko časa s klicanjem športnih objektov, iskanjem
+        prostih terminov in zbiranjem dovolj igralcev. Upravljavci igrišč pa rezervacije še vedno
+        vodijo v zvezkih ali tabelah.
+      </p>
+      <p>
+        GolZona vse to združi na enem mestu: pregled igrišč, proste termine, spletne rezervacije in
+        odprte tekme, ki se jim lahko pridruži kdorkoli.
+      </p>
+    </div>
+    <div class="quote">
+      „Od ideje za tekmo do rezerviranega igrišča v manj kot minuti.“
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <h2 class="section-title">Naše vrednote</h2>
+  <div class="card-grid">
+    <app-feature-card [icon]="faBullseye" heading="Preprostost" text="Rezervacija v treh korakih, brez nepotrebnih obrazcev."></app-feature-card>
+    <app-feature-card [icon]="faHandshake" heading="Skupnost" text="Povezujemo igralce, ekipe in športne objekte."></app-feature-card>
+    <app-feature-card [icon]="faMobileScreen" heading="Vedno pri roki" text="Aplikacija deluje na računalniku in mobilnem telefonu."></app-feature-card>
+  </div>
+</section>
+
+<section class="section container">
+  <h2 class="section-title">Uporabniške vloge</h2>
+  <div class="roles">
+    <div class="role">
+      <fa-icon [icon]="faUser"></fa-icon>
+      <h3>Uporabnik (igralec)</h3>
+      <p>Pregleduje igrišča, rezervira termine, ustvarja tekme in se jim pridružuje.</p>
+    </div>
+    <div class="role">
+      <fa-icon [icon]="faBuilding"></fa-icon>
+      <h3>Upravljavec igrišča</h3>
+      <p>Ureja podatke o svojem igrišču, cenik in potrjuje rezervacije.</p>
+    </div>
+    <div class="role">
+      <fa-icon [icon]="faShieldHalved"></fa-icon>
+      <h3>Administrator</h3>
+      <p>Upravlja vse uporabnike, igrišča in rezervacije ter spremlja statistiko.</p>
+    </div>
+  </div>
+</section>

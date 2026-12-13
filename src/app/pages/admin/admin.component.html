@@ -1,0 +1,118 @@
+<app-page-header
+  heading="Administracija"
+  subtitle="Upravljanje igrišč, rezervacij in uporabnikov (samo za administratorje)."
+  [icon]="faShieldHalved">
+</app-page-header>
+
+<section class="section container">
+  <div class="stats">
+    <app-stat-card value="128" label="Rezervacij ta mesec" [icon]="faCalendarCheck"></app-stat-card>
+    <app-stat-card value="1.250" label="Uporabnikov" [icon]="faUsers"></app-stat-card>
+    <app-stat-card value="24" label="Igrišč" [icon]="faLocationDot"></app-stat-card>
+    <app-stat-card value="5.760 €" label="Prihodki ta mesec" [icon]="faEuroSign"></app-stat-card>
+  </div>
+
+  <mat-card appearance="outlined" class="tabs-card">
+    <mat-tab-group animationDuration="200ms">
+
+      <!-- Rezervacije -->
+      <mat-tab label="Rezervacije">
+        <div class="tab-content table-wrap">
+          <table mat-table [dataSource]="reservations">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>#</th>
+              <td mat-cell *matCellDef="let r">{{ r.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="user">
+              <th mat-header-cell *matHeaderCellDef>Uporabnik</th>
+              <td mat-cell *matCellDef="let r">{{ r.user }}</td>
+            </ng-container>
+            <ng-container matColumnDef="pitch">
+              <th mat-header-cell *matHeaderCellDef>Igrišče</th>
+              <td mat-cell *matCellDef="let r">{{ r.pitch }}</td>
+            </ng-container>
+            <ng-container matColumnDef="date">
+              <th mat-header-cell *matHeaderCellDef>Datum</th>
+              <td mat-cell *matCellDef="let r">{{ r.date }}</td>
+            </ng-container>
+            <ng-container matColumnDef="time">
+              <th mat-header-cell *matHeaderCellDef>Ura</th>
+              <td mat-cell *matCellDef="let r">{{ r.time }}</td>
+            </ng-container>
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Stanje</th>
+              <td mat-cell *matCellDef="let r"><span class="status">{{ r.status }}</span></td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="reservationColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: reservationColumns"></tr>
+          </table>
+        </div>
+      </mat-tab>
+
+      <!-- Igrišča -->
+      <mat-tab label="Igrišča">
+        <div class="tab-content">
+          <h3><fa-icon [icon]="faPlus"></fa-icon> Dodaj novo igrišče</h3>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Ime igrišča</mat-label>
+              <input matInput>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Naslov</mat-label>
+              <input matInput>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Podlaga</mat-label>
+              <mat-select>
+                <mat-option value="umetna">Umetna trava</mat-option>
+                <mat-option value="naravna">Naravna trava</mat-option>
+                <mat-option value="parket">Parket (futsal)</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Cena na uro (€)</mat-label>
+              <input matInput type="number">
+            </mat-form-field>
+          </div>
+          <button mat-flat-button type="button">Shrani igrišče</button>
+
+          <h3 class="spaced">Obstoječa igrišča</h3>
+          <div class="card-grid">
+            <app-pitch-card [pitchId]="1" name="Športni park Tivoli" location="Ljubljana" surface="Umetna trava" size="5 + 1" [price]="45" rating="4.8"></app-pitch-card>
+            <app-pitch-card [pitchId]="2" name="Arena Ljudski vrt" location="Maribor" surface="Naravna trava" size="7 + 1" [price]="60" rating="4.6"></app-pitch-card>
+            <app-pitch-card [pitchId]="3" name="Dvorana Zlatorog" location="Celje" surface="Parket (futsal)" size="4 + 1" [price]="35" rating="4.4"></app-pitch-card>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Uporabniki -->
+      <mat-tab label="Uporabniki">
+        <div class="tab-content table-wrap">
+          <table mat-table [dataSource]="users">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Ime</th>
+              <td mat-cell *matCellDef="let u">{{ u.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef>E-pošta</th>
+              <td mat-cell *matCellDef="let u">{{ u.email }}</td>
+            </ng-container>
+            <ng-container matColumnDef="role">
+              <th mat-header-cell *matHeaderCellDef>Vloga</th>
+              <td mat-cell *matCellDef="let u"><span class="role">{{ u.role }}</span></td>
+            </ng-container>
+            <ng-container matColumnDef="registered">
+              <th mat-header-cell *matHeaderCellDef>Registriran</th>
+              <td mat-cell *matCellDef="let u">{{ u.registered }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="userColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: userColumns"></tr>
+          </table>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</section>

@@ -1,0 +1,30 @@
+<mat-card appearance="outlined" class="pitch-card">
+  <div class="pitch-image">
+    <div class="pitch-lines"></div>
+    <span class="rating"><fa-icon [icon]="faStar"></fa-icon> {{ rating() }}</span>
+  </div>
+
+  <mat-card-header>
+    <mat-card-title>{{ name() }}</mat-card-title>
+    <mat-card-subtitle>
+      <fa-icon [icon]="faLocationDot"></fa-icon> {{ location() }}
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <mat-chip-set aria-label="Lastnosti igrišča">
+      <mat-chip>{{ surface() }}</mat-chip>
+      <mat-chip><fa-icon [icon]="faUsers"></fa-icon>&nbsp;{{ size() }}</mat-chip>
+    </mat-chip-set>
+    <p class="price">
+      <fa-icon [icon]="faEuroSign"></fa-icon> <strong>{{ price() }}</strong> / uro
+    </p>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <a mat-button [routerLink]="['/igrisca', pitchId()]">Podrobnosti</a>
+    <a mat-flat-button [routerLink]="['/igrisca', pitchId()]">
+      <fa-icon [icon]="faCalendarCheck"></fa-icon>&nbsp; Rezerviraj
+    </a>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,81 @@
+<mat-card appearance="outlined" class="reservation">
+  @if (confirmed; as r) {
+    <!-- Potrditev rezervacije -->
+    <mat-card-content>
+      <div class="success">
+        <fa-icon [icon]="faCircleCheck" class="success-icon"></fa-icon>
+        <h2>Rezervacija uspešna!</h2>
+        <p>Rezerviral si termin na igrišču <strong>{{ r.pitch }}</strong>.</p>
+      </div>
+
+      <table class="details">
+        <tr><td>Igrišče</td><td>{{ r.pitch }}</td></tr>
+        <tr><td>Datum</td><td>{{ r.date }}</td></tr>
+        <tr><td>Ura</td><td>{{ r.start }} – {{ r.end }}</td></tr>
+        <tr><td>Trajanje</td><td>{{ r.durationText }}</td></tr>
+        <tr><td>Vrsta</td><td>{{ r.isPublic ? 'Javna tekma' : 'Zasebni termin' }}</td></tr>
+        <tr><td>Na ime</td><td>{{ r.name }}</td></tr>
+        @if (r.note) {
+          <tr><td>Opomba</td><td>{{ r.note }}</td></tr>
+        }
+        <tr class="total"><td>Za plačilo</td><td>{{ r.price }}</td></tr>
+      </table>
+
+      <button mat-stroked-button type="button" class="full-width" (click)="newReservation()">Nova rezervacija</button>
+    </mat-card-content>
+  } @else {
+    <mat-card-header>
+      <mat-card-title>
+        <fa-icon [icon]="faCalendarCheck"></fa-icon> Rezerviraj termin
+      </mat-card-title>
+      <mat-card-subtitle>Izberi datum, uro in trajanje</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="form" (ngSubmit)="confirm()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Datum</mat-label>
+          <input matInput type="date" name="date" [(ngModel)]="date">
+        </mat-form-field>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Začetek</mat-label>
+            <mat-select name="start" [(ngModel)]="start">
+              @for (h of startHours; track h) {
+                <mat-option [value]="h">{{ h }}:00</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Trajanje</mat-label>
+            <mat-select name="duration" [(ngModel)]="duration">
+              @for (d of durations; track d.minutes) {
+                <mat-option [value]="d.minutes">{{ d.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Opomba</mat-label>
+          <textarea matInput rows="2" name="note" [(ngModel)]="note" placeholder="npr. potrebujemo žoge in majice"></textarea>
+        </mat-form-field>
+
+        <mat-checkbox name="isPublic" [(ngModel)]="isPublic">Odpri termin za druge igralce (javna tekma)</mat-checkbox>
+
+        <div class="summary">
+          <span>Skupaj za plačilo:</span>
+          <strong>{{ totalPrice() }}</strong>
+        </div>
+
+        @if (error) {
+          <p class="form-error">{{ error }}</p>
+        }
+
+        <button mat-flat-button type="submit" class="full-width submit">Potrdi rezervacijo</button>
+      </form>
+    </mat-card-content>
+  }
+</mat-card>

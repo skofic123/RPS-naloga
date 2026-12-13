@@ -1,0 +1,26 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tabs-card {
+  border-radius: var(--gz-radius);
+  background: var(--gz-surface);
+  overflow: hidden;
+}
+
+.tab-content {
+  padding: 20px;
+}
+
+.settings {
+  max-width: 600px;
+}
+
+@media (max-width: 700px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
