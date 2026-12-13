@@ -1,0 +1,21 @@
+# Prevedene datoteke
+/dist
+/tmp
+/out-tsc
+
+# Odvisnosti
+/node_modules
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.angular/cache
+
+# Sistem
+.DS_Store
+Thumbs.db
+npm-debug.log
+
+# Arhivi
+*.zip
